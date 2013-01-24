@@ -28,7 +28,9 @@ Clean *ERB* and *HAML* templates
 ```
 	find . -name '*erb' -exec rm -f {} \;
 	find . -name '*haml' -exec rm -f {} \;
-```	
+
+```
+
 Remove dependencies 
 ```
 	gem uninstall haml
@@ -36,4 +38,5 @@ Remove dependencies
 	gem uninstall ruby_parser
 	gem uninstall haml2slim
 ```
+
 That all, have fun
