@@ -21,7 +21,7 @@ Now you have two command line utilities html2slim and erb2slim. Just run erb2sli
 	    -v, --version                    Print version
 ```
 
-Here you can see [before](https://github.com/slim-template/html2slim/blob/master/test/fixtures/erb-example.html.erb) and [after](https://github.com/slim-template/html2slim/blob/master/test/fixtures/erb-example.html.slim.). Slimmer, hum?
+Here you can see [before](https://github.com/slim-template/html2slim/blob/master/test/fixtures/erb-example.html.erb) and [after](https://github.com/slim-template/html2slim/blob/master/test/fixtures/erb-example.html.slim). Slimmer, hum?
 
 ## Using html2haml and haml2slim
 
