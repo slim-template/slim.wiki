@@ -49,8 +49,8 @@ Switch to *SLIM* templating
 ```
 Clean *ERB* and *HAML* templates
 ```
-	find . -name '*erb' -exec rm -f {} \;
-	find . -name '*haml' -exec rm -f {} \;
+	find . -type f -name '*erb' -exec rm -f {} \;
+	find . -type f -name '*haml' -exec rm -f {} \;
 
 ```
 
