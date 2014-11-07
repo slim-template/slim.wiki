@@ -25,6 +25,8 @@ Here you can see [before](https://github.com/slim-template/html2slim/blob/master
 
 ## Using html2haml and haml2slim
 
+See also: https://coderwall.com/p/bn1akg/erb2slim-convert-erb-to-slim
+
 Install *HAML* dependencies on your environment or your gemset
 ```
 	gem install haml # https://github.com/haml/haml
