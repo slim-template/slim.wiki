@@ -15,17 +15,79 @@ For the details on how we did the conversion, read on!
 ## Configuring Maven to include JRuby and Slim gems
 Add to pom.xml:
 ```xml
-<dependency>
-  <groupId>org.jruby</groupId>
-  <artifactId>jruby</artifactId>
-  <version>9.1.8.0</version>
-</dependency>
-<dependency>
-  <groupId>rubygems</groupId>
-  <artifactId>slim</artifactId>
-  <version>3.0.7</version>
-  <type>gem</type>
-</dependency>
+<dependencies>
+  <dependency>
+    <groupId>org.jruby</groupId>
+    <artifactId>jruby</artifactId>
+    <version>9.1.8.0</version>
+  </dependency>
+  <dependency>
+    <groupId>rubygems</groupId>
+    <artifactId>slim</artifactId>
+    <version>3.0.7</version>
+    <type>gem</type>
+  </dependency>
+</dependencies>
+
+<build>
+  <plugins>
+    <plugin>
+      <groupId>de.saumya.mojo</groupId>
+      <artifactId>gem-maven-plugin</artifactId>
+      <version>1.1.5</version>
+      <configuration>
+        <includeRubygemsInResources>true</includeRubygemsInResources>
+      </configuration>
+      <executions>
+        <execution>
+          <goals>
+            <goal>initialize</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+  </plugins>
+
+  <pluginManagement>
+    <plugins>
+      <!--This plugin's configuration is used to store Eclipse m2e settings
+        only. It has no influence on the Maven build itself. -->
+      <plugin>
+        <groupId>org.eclipse.m2e</groupId>
+        <artifactId>lifecycle-mapping</artifactId>
+        <version>1.0.0</version>
+        <configuration>
+          <lifecycleMappingMetadata>
+            <pluginExecutions>
+              <pluginExecution>
+                <pluginExecutionFilter>
+                  <groupId>de.saumya.mojo</groupId>
+                  <artifactId>gem-maven-plugin</artifactId>
+                  <versionRange>[1.1.5,)</versionRange>
+                  <goals>
+                    <goal>initialize</goal>
+                  </goals>
+                </pluginExecutionFilter>
+                <action>
+                  <execute>
+                    <runOnIncremental>false</runOnIncremental>
+                  </execute>
+                </action>
+              </pluginExecution>
+            </pluginExecutions>
+          </lifecycleMappingMetadata>
+        </configuration>
+      </plugin>
+    </plugins>
+  </pluginManagement>
+</build>
+
+<repositories>
+  <repository>
+    <id>rubygems-release</id>
+    <url>http://rubygems-proxy.torquebox.org/releases</url>
+  </repository>
+</repositories>
 ```
 
 ## Configuring Spring to utilize JRuby
