@@ -122,9 +122,120 @@ public ViewResolver scriptTemplateViewResolver() {
 }
 ```
 
-
-
 ## Setting up Slim rendering
+Add a file called `render_slim.rb` to `src/main/resources/ruby`:
+```ruby
+require 'slim'
+require 'ruby/message_source_accessor'
+
+NO_LAYOUT = ['/WEB-INF/views/index.slim', '/WEB-INF/views/login.slim']
+PARTIAL_ATTR = '__partial'
+
+def render_slim(template, variables, url)
+  request = Java::OrgSpringframeworkWebContextRequest::RequestContextHolder.getRequestAttributes().getRequest();
+  locale = Java::OrgSpringframeworkWebServletSupport::RequestContextUtils.getLocale(request)
+  message_source = Java::ComDatekM2mWebController::ControllerUtils.messageSource
+  message_source_accessor = MessageSourceAccessor.new(message_source, locale)
+
+  default_context = {
+    user: request.session.getAttribute("user"),
+    request: request,
+    session: request.getSession(),
+    current_location: request.getSession().getAttribute("currentLocation"),
+    currentLocation: request.getSession().getAttribute("currentLocation"),
+    ctx: request.contextPath,
+    locale: locale,
+    param: request.parameterMap,
+    params: request.parameterMap,
+    messages: message_source,
+    messageSource: message_source,
+    message: message_source_accessor
+  }
+
+  context_values = default_context.update(variables)
+  context = Struct.new(*context_values.keys).new(*context_values.values)
+
+  is_partial = request.getAttribute(PARTIAL_ATTR)
+  page_html = Slim::Template.new(url) {template}.render(context)
+  
+  if is_partial || NO_LAYOUT.include?(url)
+    page_html
+  else  
+    stream = JRuby.runtime.jruby_class_loader.getResourceAsStream("WEB-INF/views/layout.slim")
+    layout = Slim::Template.new() { stream.to_io.read }
+    layout.render(context) {page_html}
+  end
+rescue Java::JavaLang::Exception => e
+  raise e.message
+end
+
+# self in this context is the Struct with the context variables
+def render(view_path, params = {})
+  viewResolver = Java::ComDatekM2mWebController::ControllerUtils.applicationContext.getBean(org.springframework.web.servlet.view.script.ScriptTemplateViewResolver.java_class)
+  view = viewResolver.resolveViewName(view_path, Java::ComDatekM2mWebController::ControllerUtils.getLocale(request))
+
+  return "Could not find view #{view_path}" if view.nil?
+
+  mockResponse = org.springframework.mock.web.MockHttpServletResponse.new
+  mockResponse.character_encoding = request.character_encoding
+
+  r = com.datek.m2m.web.servlet.PartialRequest.new(request, Hash[params.select{|k,v| String === v}.map { |k, v| [k.to_s, [v].to_java(:string)]}]);
+  r.setAttribute(PARTIAL_ATTR, true)
+  
+  each_pair do |k, v|
+    r.setAttribute(k.to_s, v)
+  end
+
+  map = Hash[params.map { |k, v| [k.to_s, v]}]
+  view.render(map, r, mockResponse)
+  mockResponse.getContentAsString
+rescue Java::JavaLang::Exception => e
+  raise e.message
+end
+
+def present?(arg)
+  v = eval(arg.to_s)
+  !v.nil?
+rescue NameError => e
+  false
+end
+
+def with_command_bean(command_name)
+  binding_result = self["org.springframework.validation.BindingResult.#{command_name}"]
+  binding_result.class.class_eval do
+    def [](field_name)
+      getFieldValue(field_name.to_s)
+    end
+  end
+  yield binding_result
+end
+
+def formatDateTime(dateTime)
+  if dateTime.nil?
+    return ''
+  end
+  
+  if Java::OrgJodaTime::DateTime === dateTime
+    Java::ComDatekM2mKernelUtil::DateUtils.formatJodaDateTime(dateTime)
+  else
+    Java::ComDatekM2mKernelUtil::DateUtils.formatDate(dateTime)
+  end
+end
+```
+
+Add another file called `message_source_accessor.rb` to `src/main/resources/ruby`:
+```ruby
+class MessageSourceAccessor
+  def initialize(message_source, locale)
+    @message_source = message_source
+    @locale = locale
+  end
+  
+  def [](key, *args)
+    @message_source.get_message(key, args.to_java, "???#{key}???", @locale)
+  end
+end
+```
 
 ## Adding layout handling
 
