@@ -102,6 +102,13 @@ public ScriptTemplateConfigurer jrubyConfigurer() {
   return configurer;
 }
 ```
+Add a folder called `ruby` in `src/main/resources` and create a file called `load_slim.rb`:
+```ruby
+require 'ruby/render_slim'
+
+# This file is loaded once for every view that is instantiated.
+# It uses (requires) a separate file to avoid loading the same code multiple times.
+```
 
 ## Hooking into the ViewResolver
 Add to Spring config:
