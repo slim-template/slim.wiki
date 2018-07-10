@@ -15,6 +15,18 @@ For the details on how we did the conversion, read on!
 ## Configuring Maven to include JRuby and Slim gems
 
 ## Hooking into the ViewResolver
+Add to Spring config:
+```java
+@Bean
+public ViewResolver scriptTemplateViewResolver() {
+  ScriptTemplateViewResolver resolver = new ScriptTemplateViewResolver();
+  resolver.setPrefix("/WEB-INF/views/");
+  resolver.setSuffix(".slim");
+  return resolver;
+}
+```
+
+
 
 ## Setting up Slim rendering
 
