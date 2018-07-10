@@ -13,6 +13,33 @@ All in all the conversion has been very pleasant, and we have not met any show-s
 For the details on how we did the conversion, read on!
 
 ## Configuring Maven to include JRuby and Slim gems
+Add to pom.xml:
+```xml
+<dependency>
+  <groupId>org.jruby</groupId>
+  <artifactId>jruby</artifactId>
+  <version>9.1.8.0</version>
+</dependency>
+<dependency>
+  <groupId>rubygems</groupId>
+  <artifactId>slim</artifactId>
+  <version>3.0.7</version>
+  <type>gem</type>
+</dependency>
+```
+
+## Configuring Spring to utilize JRuby
+Add to Spring config:
+```java
+@Bean
+public ScriptTemplateConfigurer jrubyConfigurer() {
+  ScriptTemplateConfigurer configurer = new ScriptTemplateConfigurer();
+  configurer.setEngineName("jruby");
+  configurer.setScripts("ruby/load_slim.rb");
+  configurer.setRenderFunction("render_slim");
+  return configurer;
+}
+```
 
 ## Hooking into the ViewResolver
 Add to Spring config:
