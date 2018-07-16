@@ -90,6 +90,8 @@ Add to pom.xml:
 </repositories>
 ```
 
+Add a new source folder for `target/rubygems`
+
 ## Configuring Spring to utilize JRuby
 Add to Spring config:
 ```java
