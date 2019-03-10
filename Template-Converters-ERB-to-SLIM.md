@@ -32,6 +32,7 @@ Install *HAML* dependencies on your environment or your gemset
 gem install haml # https://github.com/haml/haml
 gem install hpricot
 gem install ruby_parser
+gem install html2haml
 ```
 Switch to *HAML* templating
 ```
