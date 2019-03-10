@@ -52,9 +52,7 @@ bash
 ```
 Clean *ERB* and *HAML* templates
 ```
-find . -type f -name '*erb' -exec rm -f {} \;
-find . -type f -name '*haml' -exec rm -f {} \;
-
+find . -type f | egrep "(.erb|.haml)\$" | xargs rm
 ```
 
 Remove dependencies 
