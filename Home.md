@@ -6,4 +6,4 @@ Help Pages
 
 [Embedd ERB with Slim 4+ version](https://github.com/igorkasyanchuk/slim_erb_backport) with backported piece of code.
 
-[[Using Slim with Spring Framework]]
+[[Using Slim with Spring Boot]]
