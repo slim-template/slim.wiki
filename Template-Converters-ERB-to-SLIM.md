@@ -1,4 +1,4 @@
-# How convert your .erb to .slim :
+# How to convert your `.erb` templates to `.slim`
 
 Currently there are two ways to convert your ERB templates to Slim. One is using the still experimental html2slim gem. The other one is converting to HAML and then to Slim, using the html2haml and haml2slim gems.
 
