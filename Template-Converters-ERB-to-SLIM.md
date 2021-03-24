@@ -60,6 +60,7 @@ Remove dependencies
 gem uninstall haml
 gem uninstall hpricot
 gem uninstall ruby_parser
+gem uninstall html2haml
 gem uninstall haml2slim
 ```
 
