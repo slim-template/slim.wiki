@@ -64,4 +64,4 @@ gem uninstall html2haml
 gem uninstall haml2slim
 ```
 
-That all, have fun
+That is all, have fun
