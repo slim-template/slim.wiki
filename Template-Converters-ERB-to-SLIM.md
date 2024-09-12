@@ -1,6 +1,6 @@
 # How to convert your `.erb` templates to `.slim`
 
-Currently there are two ways to convert your ERB templates to Slim. One is using the still experimental html2slim gem. The other one is converting to HAML and then to Slim, using the html2haml and haml2slim gems.
+Currently there are two ways to convert your ERB templates to Slim. One is using the still experimental `html2slim` gem. The other one is converting to HAML and then to Slim, using the html2haml and haml2slim gems.
 
 ## Using html2slim
 
@@ -9,6 +9,9 @@ Install the gem.
 ```
 gem install html2slim
 ```
+
+> [!Note]
+> For Ruby 3.x projects, it is recommended to install [html2slim-ruby3](https://rubygems.org/gems/html2slim-ruby3) instead to fix a crash while converting files until the next gem release ([source issue](https://github.com/slim-template/html2slim/issues/45#issuecomment-1773735054)).
 
 Now you have two command line utilities html2slim and erb2slim. Just run erb2slim -h and you'll receive more instructions. The current version (0.0.2) will output something like that:
 
